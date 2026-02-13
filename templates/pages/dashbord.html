@@ -1,0 +1,156 @@
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطبيب</title>
+    <link rel="stylesheet" href="{% static 'css/dashbord.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <div class="container-fluid">
+        
+        <div class="dashboard-header">
+            <h2>لوحة إدارة المواعيد 🦷</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fas fa-clipboard-list"></i>
+                    <div class="stat-info">
+                        <h3>{{ total_count }}</h3>
+                        <p>إجمالي المواعيد</p>
+                    </div>
+                </div>
+                <div class="stat-card today">
+                    <i class="fas fa-user-check"></i>
+                    <div class="stat-info">
+                        <h3>{{ today_count }}</h3>
+                        <p>حجوزات اليوم</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container" style="margin-bottom: 40px; border-right: 5px solid #2ecc71;">
+            <div class="table-header">
+                <h4 style="color: #27ae60;"><i class="fas fa-calendar-day"></i> حجوزات اليوم</h4>
+                <button onclick="window.print()" class="btn-print no-print">
+                    <i class="fas fa-print"></i> طباعة الجدول
+                </button>
+            </div>
+            
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>المريض</th>
+                        <th>التاريخ</th>
+                        <th>الوقت</th>
+                        <th>الشيفت</th>
+                        <th>السن</th>
+                        <th>الجنس</th>
+                        <th class="no-print">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in today_appointments %}
+                    <tr>
+                        <td>
+                            <div class="patient-cell">
+                                <div class="patient-avatar">{{ app.full_name|slice:":1" }}</div>
+                                <strong>{{ app.full_name }}</strong>
+                            </div>
+                        </td>
+                        <td>{{ app.appointment_date|date:"Y-m-d" }}</td>
+                        <td>{{ app.appointment_time }}</td>
+                        <td>
+                            <span class="badge {% if app.shift == 'morning' %}morning{% else %}evening{% endif %}">
+                                {{ app.get_shift_display }}
+                            </span>
+                        </td>
+                        <td>{{ app.age }} سنة</td>
+                        <td>{{ app.gender }}</td>
+                        <td class="no-print">
+                           <form action="{% url 'delete_appointment' app.pk %}" method="POST" style="display:inline;">
+                              {% csrf_token %}
+                                <button type="submit" class="btn-delete" title="حذف" onclick="return confirm('هل أنت متأكد من حذف هذا الموعد؟')">
+                                     <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <p>لا توجد مواعيد محجوزة اليوم.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h4><i class="fas fa-history"></i> قائمة الحجوزات الأخرى</h4>
+            </div>
+            
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>المريض</th>
+                        <th>التاريخ</th>
+                        <th>الوقت</th>
+                        <th>الشيفت</th>
+                        <th>السن</th>
+                        <th>الجنس</th>
+                        <th class="no-print">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in other_appointments %}
+                    <tr>
+                        <td>
+                            <div class="patient-cell">
+                                <div class="patient-avatar" style="background: #95a5a6;">{{ app.full_name|slice:":1" }}</div>
+                                <strong>{{ app.full_name }}</strong>
+                            </div>
+                        </td>
+                        <td>{{ app.appointment_date|date:"Y-m-d" }}</td>
+                        <td>{{ app.appointment_time }}</td>
+                        <td>
+                            <span class="badge {% if app.shift == 'morning' %}morning{% else %}evening{% endif %}">
+                                {{ app.get_shift_display }}
+                            </span>
+                        </td>
+                        <td>{{ app.age }} سنة</td>
+                        <td>{{ app.gender }}</td>
+                        <td class="no-print">
+                           <form action="{% url 'delete_appointment' app.pk %}" method="POST" style="display:inline;">
+                              {% csrf_token %}
+                                <button type="submit" class="btn-delete" title="حذف" onclick="return confirm('هل أنت متأكد من حذف هذا الموعد؟')">
+                                     <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <p>لا توجد مواعيد مسجلة في أيام أخرى.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>

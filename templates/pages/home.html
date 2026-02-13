@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة الأسنان - رعاية متكاملة</title>
+    
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{%static 'css/home.css'%}">
+  
+</head>
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">Dental clinic<span>.</span></a>
+
+        <nav class="navbar">
+            <a href="#home" class="active">HOME</a>
+            <a href="#about">ABOUT US</a>
+            <a href="#services">SERVICES</a>
+            <a href="#appointment">APPOINTMENT</a>
+            <a href="#contact">CONTACT US</a>
+            <a href="{% url 'dashbord' %}">DASHBORD</a>
+        </nav>
+
+        <div class="icons">
+            <a href="#" class="bx bx-user" id="profile-btn"></a>
+            <div class="bx bx-menu" id="menu-btn"></div>
+        </div>
+    </header>
+      
+    <section class="home" id="home">
+        <div class="content">
+            <h3>ابتسامة صحية.. حياة سعيدة</h3>
+            <p>أفضل رعاية لأسنانك مع فريق من الخبراء وباستخدام أحدث التقنيات العالمية لضمان راحتك.</p>
+            <a href="#appointment" class="btn">APPOINTMENT</a>
+        </div>
+        <div class="image">
+            <img src="{%static 'image/dept-2.jpg'%}" alt="image">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="heading">لماذا تختار عيادتنا؟</h2>
+        <div class="row">
+            <div class="image">
+               <img src="{%static 'image/image_4.jpg'%}" alt="image">
+            </div>
+            <div class="content">
+                <h3>خبرة أكثر من 10 سنوات في تجميل الأسنان</h3>
+                <p>نحن نلتزم بتقديم أعلى مستويات الجودة، حيث نستخدم أحدث أجهزة التعقيم والمواد الطبية لضمان أفضل النتائج لمرضانا في بيئة مريحة وآمنة.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> أحدث تقنيات التعقيم العالمي</li>
+                    <li><i class="fas fa-check-circle"></i> فريق طبي متخصص وذو خبرة</li>
+                    <li><i class="fas fa-check-circle"></i> رعاية خاصة وشاملة للأطفال</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="heading">خدماتنا الطبية</h2>
+        <div class="box-container">
+            <div class="box">
+                <i class='bx bxs-tooth'></i>
+                <h3>تجميل الأسنان</h3>
+                <p>ابتسامة هوليود وحشوات تجميلية بأعلى جودة وتطابق تام.</p>
+            </div>
+            <div class="box">
+                <i class='bx bx-plus-medical'></i>
+                <h3>علاج العصب</h3>
+                <p>تنظيف قنوات العصب باستخدام أحدث الأجهزة لضمان الدقة.</p>
+            </div>
+            <div class="box">
+                <i class='bx bxs-first-aid'></i>
+                <h3>تبييض احترافي</h3>
+                <p>جلسات تبييض آمنة تعطيك نتائج مبهرة من الجلسة الأولى.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="appointment" id="appointment">
+       
+        </div>
+        <div class="form-container">
+            <h2 class="heading">APPOINTMENT</h2>
+             <div id="appointment"> {% if messages %}
+        {% for message in messages %}
+            <div class="appointment-alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+                                 {% endif %}
+    
+            <form method="POST" action="{% url 'appointment' %}">
+                {% csrf_token %}
+                <div class="row">
+                    <input type="text" name="first_name" placeholder="first_name" required>
+                    <input type="text" name="last_name" placeholder="last_name" required>
+                </div>
+                <div class="row">
+                    <input type="number" name="age" placeholder="age">
+                    <input type="date" name="date" placeholder="date">
+                    <input type="tel" name="phone_number" placeholder="phone_number" required>
+                    <input type="time" name="time" placeholder="data_time" required>
+                </div>
+                <input type="email" name="email" class="full" placeholder="Email">
+                
+                <div class="gender-box">
+                    <label>shift:</label>
+                    <input type="radio" name="shift" value="morning"> <span>morning</span>
+                    <input type="radio" name="shift" value="evening"> <span>evening</span>
+                </div>
+                <div class="gender-box">
+                    <label>gender:</label>
+                    <input type="radio" name="gender" value="mall"> <span>mall</span>
+                    <input type="radio" name="gender" value="femall"> <span>femall</span>
+                </div>
+                <button type="submit" class="btn">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="heading">تواصل معنا</h2>
+        <div class="box-container">
+            <div class="box">
+                <i class="fas fa-phone"></i>
+                <h3>اتصل بنا</h3>
+                <p>+20 1285630652</p>
+            </div>
+            <div class="box">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>موقع العيادة</h3>
+                <p>القاهرة، شارع التحرير، عمارة 10</p>
+            </div>
+            <div class="box">
+                <i class="fas fa-envelope"></i>
+                <h3>الإيميل</h3>
+                <p>info@clinic.com</p>
+            </div>
+        </div>
+    </section>
+    <!-- داشبورد -->
+
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.facebook.com/moo.mody.331080" class='bx bxl-facebook'></a>
+            <a href="https://www.instagram.com/m0dy71?igsh=MWt1eTYwaXplemU5aQ==" class='bx bxl-instagram'></a>
+            <a href="#" class='bx bxl-twitter'></a>
+        </div>
+        <p>&copy; 2026 عيادة الأسنان. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        let menu = document.querySelector('#menu-btn');
+        let navbar = document.querySelector('.navbar');
+
+        menu.onclick = () => {
+            menu.classList.toggle('bx-x');
+            navbar.classList.toggle('active');
+        }
+    </script>
+
+    
+</div>
+<!-- شات ai -->
+ <div class="chat-launcher" id="chatLauncher">
+    <span>🦆</span>
+</div>
+
+<div class="chat-container" id="chatContainer">
+    <div class="chat-header">
+        <div class="doctor-info">
+            <div class="status-dot"></div>
+            <span>مساعد العيادة الذكي (AI)</span>
+        </div>
+        <button class="close-btn" onclick="toggleChat()">×</button>
+    </div>
+    
+    <div id="chat-box" class="chat-box">
+        <div class="message ai-message">أهلاً بك في عيادة الأسنان.. كيف يمكنني مساعدتك اليوم؟</div>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="user-input" placeholder="اكتب استفسارك هنا..." />
+        <button onclick="sendMessage()">إرسال</button>
+    </div>
+</div>
+<script src="{% static 'css/script.js' %}"></script>
+</body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // بنشوف هل فيه رسايل ظاهرة في الصفحة؟
+        const alerts = document.querySelector('.appointment-alert');
+        
+        if (alerts) {
+            // لو فيه رسايل، انزل لسكشن الحجز فوراً
+            const section = document.getElementById("appointment");
+            if (section) {
+                // استخدام scrollIntoView مع setTimeout عشان نضمن إن الصفحة حملت تمام
+                setTimeout(function() {
+                    section.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 100); // تأخير بسيط جداً لضمان الاستجابة
+            }
+        }
+    });
+</script>

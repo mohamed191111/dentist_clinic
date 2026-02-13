@@ -1,0 +1,105 @@
+/* الألوان والمتغيرات */
+:root {
+    --primary: #007bff;
+    --success: #28a745;
+    --danger: #dc3545;
+    --bg-body: #f4f7f6;
+    --text-main: #2c3e50;
+}
+
+.dashboard-wrapper {
+    background-color: var(--bg-body);
+    min-height: 100vh;
+    padding: 30px;
+    direction: rtl;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* الهيدر والكروت */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.stats-container {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-right: 5px solid var(--primary);
+}
+
+.stat-card.today { border-right-color: var(--success); }
+.stat-card i { font-size: 2rem; opacity: 0.5; color: var(--primary); }
+.stat-card.today i { color: var(--success); }
+
+/* الجدول */
+.table-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.table-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.appointments-table th {
+    background: #f8f9fa;
+    padding: 15px;
+    text-align: right;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.appointments-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* تفاصيل المريض */
+.patient-cell { display: flex; align-items: center; gap: 10px; }
+.patient-avatar {
+    width: 35px; height: 35px; background: var(--primary);
+    color: white; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-weight: bold;
+}
+
+/* البادج وأزرار الإجراءات */
+.badge { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; }
+.badge.morning { background: #e3f2fd; color: #0d47a1; }
+.badge.evening { background: #fff3e0; color: #e65100; }
+
+.btn-delete { color: var(--danger); border: none; background: none; cursor: pointer; }
+.btn-print { background: white; border: 1px solid var(--primary); color: var(--primary); padding: 5px 15px; border-radius: 5px; cursor: pointer; }
+
+/* إعدادات الطباعة */
+@media print {
+    .no-print { display: none !important; }
+    .dashboard-wrapper { padding: 0; background: white; }
+    .table-container { box-shadow: none; border: 1px solid #eee; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header { flex-direction: column; align-items: flex-start; }
+    .stats-container { width: 100%; }
+}
