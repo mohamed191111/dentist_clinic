@@ -10,6 +10,7 @@ from django.db.models import Count
 from django.db import IntegrityError
 from django.shortcuts import render, redirect, get_object_or_404
 from datetime import date
+from django.shortcuts import render, get_object_or_404, redirect
 
 
 
@@ -109,14 +110,14 @@ def appointment_view(request):
             return render(request, 'pages/home.html', {'scroll_to_appointment': True}) 
 
         try:
-            # 2. محاولة إنشاء الحجز
+           
             new_appointment = Appointment.objects.create(
                 patient=request.user,
                 full_name=full_name,
                 gender=gender,
                 age=age,
                 appointment_date=date,
-                appointment_time=time, # تم إضافة الوقت هنا
+                appointment_time=time, 
                 shift=shift
             )
             
@@ -124,7 +125,6 @@ def appointment_view(request):
             return redirect('home') 
 
         except IntegrityError:
-            # حماية إضافية لو حصل تضارب في نفس اللحظة (Race Condition)
             messages.error(request, 'هذا الموعد تم حجزه للتو، يرجى اختيار وقت آخر.')
             return redirect('home')
         except Exception as e:
@@ -157,6 +157,52 @@ def login_view(request):
 
 def home_view(request):
     return render(request, 'pages/home.html')
+
+
+@login_required
+def patient_medical_record_view(request, patient_id=None):
+    # 1. تحديد المريض: هل هو من الـ ID (دكتور) ولا المستخدم الحالي (مريض)؟
+    if patient_id:
+        # لو فيه ID يبقى الطبيب هو اللي داخل
+        patient = get_object_or_404(Patient, id=patient_id)
+    else:
+        # لو مفيش ID يبقى المريض داخل يشوف سجله هو
+        # بنفترض هنا إن موديل المريض مرتبط بالـ User أو هو نفسه الـ User
+        try:
+            # لو المريض مسجل كـ Patient مرتبط بالـ User
+            patient = Patient.objects.get(id=request.user.id)
+        except Patient.DoesNotExist:
+            messages.error(request, "لم يتم العثور على بيانات مريض لهذا الحساب.")
+            return redirect('home')
+
+    # 2. جلب كل السجلات الطبية
+    records = patient.medical_records.all().order_by('-created_at')
+
+    # 3. التعامل مع الإضافة (للطبيب فقط)
+    if request.method == 'POST':
+        # تأمين: المريض نفسه ميقدرش يضيف سجل لنفسه، الطبيب بس (is_staff)
+        if not request.user.is_staff:
+            messages.error(request, "عفواً، لا تملك صلاحية إضافة سجلات طبية.")
+            return redirect('medical_record_self')
+
+        history_data = request.POST.get('history')
+        diagnosis_data = request.POST.get('diagnosis')
+
+        if history_data and diagnosis_data:
+            MedicalRecord.objects.create(
+                patient=patient,
+                history=history_data,
+                diagnosis=diagnosis_data
+            )
+            messages.success(request, 'تم حفظ السجل الطبي بنجاح!')
+            # نرجع لصفحة المريض بالـ ID بتاعه
+            return redirect('medical_record', patient_id=patient.id)
+
+    context = {
+        'patient': patient,
+        'records': records,
+    }
+    return render(request, 'pages/medical_record.html', context)
 
 def register_view(request):
     if request.method == 'POST':

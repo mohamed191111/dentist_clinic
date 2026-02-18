@@ -11,6 +11,11 @@ urlpatterns = [
     path('dashbord/', views.dashbord_view, name='dashbord'),
     path('dashbord/delete/<int:pk>/', views.delete_appointment, name='delete_appointment'),
     
+    # مسار الدكتور (بيحتاج ID المريض)
+    path('medical-record/<int:patient_id>/', views.patient_medical_record_view, name='medical_record'), 
+    
+    # مسار المريض (مش بيحتاج ID لأنه بيفتح سجله الشخصي)
+    path('my-medical-record/', views.patient_medical_record_view, name='medical_record_self'),
 ]
 
 

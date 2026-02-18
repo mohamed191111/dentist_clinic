@@ -13,16 +13,26 @@
 </head>
 <body>
 
-    <header class="header">
-        <a href="#home" class="logo">Dental clinic<span>.</span></a>
+  <header class="header">
+        <a href="#home" class="logo">العياده<span>.</span></a>
 
         <nav class="navbar">
-            <a href="#home" class="active">HOME</a>
-            <a href="#about">ABOUT US</a>
-            <a href="#services">SERVICES</a>
-            <a href="#appointment">APPOINTMENT</a>
-            <a href="#contact">CONTACT US</a>
-            <a href="{% url 'dashbord' %}">DASHBORD</a>
+            <a href="{% url 'home' %}" class="active">الرئيسيه</a>
+            <a href="#about">نبذه عنا</a>
+            <a href="#services">الخدمات</a>
+             <a href="#personal care">العنايه الشخصيه</a>
+            <a href="#contact">تواصل معانا</a>
+            <a href="#appointment">حجز موعد</a>
+            
+            {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'dashbord' %}">لوحة الطبيب</a>
+            {% endif %}
+
+            {% if user.is_authenticated and not user.is_staff %}
+                <a href="{% url 'medical_record_self' %}">سجلي الطبي</a>
+                
+            {% endif %}
+           
         </nav>
 
         <div class="icons">
@@ -35,7 +45,7 @@
         <div class="content">
             <h3>ابتسامة صحية.. حياة سعيدة</h3>
             <p>أفضل رعاية لأسنانك مع فريق من الخبراء وباستخدام أحدث التقنيات العالمية لضمان راحتك.</p>
-            <a href="#appointment" class="btn">APPOINTMENT</a>
+            <a href="#appointment" class="btn">حجز موعد</a>
         </div>
         <div class="image">
             <img src="{%static 'image/dept-2.jpg'%}" alt="image">
@@ -61,34 +71,113 @@
     </section>
 
     <section class="services" id="services">
-        <h2 class="heading">خدماتنا الطبية</h2>
-        <div class="box-container">
-            <div class="box">
-                <i class='bx bxs-tooth'></i>
-                <h3>تجميل الأسنان</h3>
-                <p>ابتسامة هوليود وحشوات تجميلية بأعلى جودة وتطابق تام.</p>
+             <h2 class="section-title">خدماتنا</h2>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <img src="{%static 'image/تقويم اسنان.jpeg'%}" alt="تقويم الأسنان">
+                <h3>تقويم الأسنان</h3>
+                <p>تقويم شفاف وتقليدي للحصول على ابتسامة مثالية.</p>
+                <p class="price">السعر: 1200 جنيه</p>
+                
             </div>
-            <div class="box">
-                <i class='bx bx-plus-medical'></i>
-                <h3>علاج العصب</h3>
-                <p>تنظيف قنوات العصب باستخدام أحدث الأجهزة لضمان الدقة.</p>
-            </div>
-            <div class="box">
-                <i class='bx bxs-first-aid'></i>
+
+            <!-- <div class="service-card">
+                <img src="{%static 'image/dept-2.jpg'%}" alt="علاج عصب">
+                <h3>علاج عصب</h3>
+                <p>أحدث تقنيات علاج العصب بدون ألم.</p>
+                <p class="price">السعر: 500 جنيه</p>
+                
+            </div> -->
+
+            <div class="service-card">
+                <img src="{%static 'image/تبييض اسنان.jpeg'%}" alt="تبييض احترافي">
                 <h3>تبييض احترافي</h3>
-                <p>جلسات تبييض آمنة تعطيك نتائج مبهرة من الجلسة الأولى.</p>
+                <p>جلسات تبييض آمنة تعطي نتائج رائعة.</p>
+                <p class="price">السعر: 400 جنيه</p>
+                
+            </div>
+
+            <div class="service-card">
+                <img src="{%static 'image/تجميل اسنان.jpeg'%}" alt="تجميل الأسنان">
+                <h3>تجميل الأسنان</h3>
+                <p>حلول تجميلية متكاملة لابتسامة مشرقة.</p>
+                <p class="price">السعر: 1500 جنيه</p>
+                
+            </div>
+
+            <div class="service-card">
+                <img src="{%static 'image/حشو تجميلي.png'%}" alt="حشو تجميلي">
+                <h3>حشو تجميلي</h3>
+                <p>حشوات بلون الأسنان لنتيجة طبيعية.</p>
+                <p class="price">السعر: 450 جنيه</p>
+                
+            </div>
+
+            <div class="service-card">
+                <img src="{%static 'image/حشو عصب.jpeg'%}" alt="حشو عصب ">
+                <h3> حشو عصب</h3>
+                <p>تنظيف عميق للحفاظ على صحة اللثة.</p>
+                <p class="price">السعر: 300 جنيه</p>
+                
             </div>
         </div>
     </section>
 
+    <section class="personal care" id="personal care">
+            <header class="header-section">
+            <h1>دليلك السريع لصحة فمك</h1>
+        </header>
+
+        <main class="grid-container">
+            <div class="card">
+                <div class="icon-wrapper red-bg">🩸</div>
+                <h3>نزيف اللثة</h3>
+                <p class="info-text">نزيف اللثة يعني وجود التهاب. تنظيف الجير الدوري هو الحل الأمثل لحماية أسنانك من التخلخل.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper blue-bg">❄️</div>
+                <h3>حساسية الأسنان</h3>
+                <p class="info-text">إذا كنت تشعر بألم مع البارد أو الساخن، قد يكون لديك تآكل في المينا. استعمل معجون مخصص وجرب الفحص.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper gold-bg">🚑</div>
+                <h3>طوارئ وكسور</h3>
+                <p class="info-text">في حال كسر السن، احتفظ بالجزء المكسور في محلول ملحي أو حليب وتوجه للعيادة خلال ساعة بحد أقصى.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper green-bg">🍃</div>
+                <h3>رائحة النفس</h3>
+                <p class="info-text">بكتيريا اللسان هي السبب الرئيسي. استخدم كاشط اللسان بانتظام واشرب الكثير من الماء لترطيب الفم.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper purple-bg">😬</div>
+                <h3>عناية التقويم</h3>
+                <p class="info-text">تجنب المأكولات الصلبة واللزجة (كاللبان والمكسرات) لضمان عدم كسر فصوص التقويم وسير العلاج.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper teal-bg">👶</div>
+                <h3>أسنان الأطفال</h3>
+                <p class="info-text">تبدأ العناية من ظهور أول سنة لبنية. الزيارة المبكرة تكسر حاجز الخوف لدى الطفل وتمنع التسوس.</p>
+            </div>
+        </main>
+
+
+    </section>
+
     <section class="appointment" id="appointment">
-       
         </div>
         <div class="form-container">
-            <h2 class="heading">APPOINTMENT</h2>
+            <h2 class="heading">الحجز</h2>
              <div id="appointment"> {% if messages %}
         {% for message in messages %}
-            <div class="appointment-alert">
+            <div class="appointment-alert {{message.tags}}">
+                
                 {{ message }}
             </div>
         {% endfor %}
@@ -97,26 +186,26 @@
             <form method="POST" action="{% url 'appointment' %}">
                 {% csrf_token %}
                 <div class="row">
-                    <input type="text" name="first_name" placeholder="first_name" required>
-                    <input type="text" name="last_name" placeholder="last_name" required>
+                    <input type="text" name="first_name" placeholder="الاسم الاول" required>
+                    <input type="text" name="last_name" placeholder="الاسم الثاني" required>
                 </div>
                 <div class="row">
-                    <input type="number" name="age" placeholder="age">
-                    <input type="date" name="date" placeholder="date">
-                    <input type="tel" name="phone_number" placeholder="phone_number" required>
-                    <input type="time" name="time" placeholder="data_time" required>
+                    <input type="number" name="age" placeholder="العمر">
+                    <input type="date" name="date" placeholder="التريخ">
+                    <input type="tel" name="phone_number" placeholder="رقم الفون" required>
+                    <input type="time" name="time" placeholder="الوقت" required>
                 </div>
-                <input type="email" name="email" class="full" placeholder="Email">
+                <input type="email" name="email" class="full" placeholder="الايميل">
                 
                 <div class="gender-box">
-                    <label>shift:</label>
-                    <input type="radio" name="shift" value="morning"> <span>morning</span>
-                    <input type="radio" name="shift" value="evening"> <span>evening</span>
+                    <label>شيفت:</label>
+                    <input type="radio" name="shift" value="morning"> <span>صباحا</span>
+                    <input type="radio" name="shift" value="evening"> <span>مساء</span>
                 </div>
                 <div class="gender-box">
-                    <label>gender:</label>
-                    <input type="radio" name="gender" value="mall"> <span>mall</span>
-                    <input type="radio" name="gender" value="femall"> <span>femall</span>
+                    <label>النوع:</label>
+                    <input type="radio" name="gender" value="male"> <span>ذكر</span>
+                    <input type="radio" name="gender" value="female"> <span>انثي</span>
                 </div>
                 <button type="submit" class="btn">إرسال الطلب</button>
             </form>
@@ -143,8 +232,6 @@
             </div>
         </div>
     </section>
-    <!-- داشبورد -->
-
 
     <footer class="footer">
         <div class="social-links">
@@ -169,7 +256,7 @@
 </div>
 <!-- شات ai -->
  <div class="chat-launcher" id="chatLauncher">
-    <span>🦆</span>
+    <span>🧑🏻‍⚕️</span>
 </div>
 
 <div class="chat-container" id="chatContainer">
@@ -195,17 +282,15 @@
 </html>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        // بنشوف هل فيه رسايل ظاهرة في الصفحة؟
+      
         const alerts = document.querySelector('.appointment-alert');
         
         if (alerts) {
-            // لو فيه رسايل، انزل لسكشن الحجز فوراً
             const section = document.getElementById("appointment");
             if (section) {
-                // استخدام scrollIntoView مع setTimeout عشان نضمن إن الصفحة حملت تمام
                 setTimeout(function() {
                     section.scrollIntoView({ behavior: "smooth", block: "start" });
-                }, 100); // تأخير بسيط جداً لضمان الاستجابة
+                }, 100); 
             }
         }
     });

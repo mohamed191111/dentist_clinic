@@ -1,4 +1,4 @@
-/* الألوان والمتغيرات */
+
 :root {
     --primary: #007bff;
     --success: #28a745;
@@ -15,7 +15,6 @@
     font-family: 'Segoe UI', sans-serif;
 }
 
-/* الهيدر والكروت */
 .dashboard-header {
     display: flex;
     justify-content: space-between;
@@ -43,7 +42,6 @@
 .stat-card i { font-size: 2rem; opacity: 0.5; color: var(--primary); }
 .stat-card.today i { color: var(--success); }
 
-/* الجدول */
 .table-container {
     background: white;
     border-radius: 15px;
@@ -76,7 +74,7 @@
     border-bottom: 1px solid #f1f1f1;
 }
 
-/* تفاصيل المريض */
+
 .patient-cell { display: flex; align-items: center; gap: 10px; }
 .patient-avatar {
     width: 35px; height: 35px; background: var(--primary);
@@ -84,7 +82,6 @@
     align-items: center; justify-content: center; font-weight: bold;
 }
 
-/* البادج وأزرار الإجراءات */
 .badge { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; }
 .badge.morning { background: #e3f2fd; color: #0d47a1; }
 .badge.evening { background: #fff3e0; color: #e65100; }
@@ -92,7 +89,6 @@
 .btn-delete { color: var(--danger); border: none; background: none; cursor: pointer; }
 .btn-print { background: white; border: 1px solid var(--primary); color: var(--primary); padding: 5px 15px; border-radius: 5px; cursor: pointer; }
 
-/* إعدادات الطباعة */
 @media print {
     .no-print { display: none !important; }
     .dashboard-wrapper { padding: 0; background: white; }

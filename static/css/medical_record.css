@@ -1,0 +1,142 @@
+/* إعدادات الألوان المتناسقة */
+:root {
+    --primary-blue: #007bff;
+    --dark-navy: #2c3e50;
+    --light-bg: #f0f2f5;
+    --white: #ffffff;
+    --gray-text: #7f8c8d;
+    --border-color: #dcdde1;
+    --success-green: #27ae60;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    margin: 0;
+    direction: rtl;
+    color: var(--dark-navy);
+}
+
+.dashboard-container {
+    display: flex;
+    max-width: 1300px;
+    margin: 20px auto;
+    gap: 25px;
+    padding: 0 20px;
+}
+
+
+.sidebar-info {
+    flex: 1;
+    max-width: 320px;
+}
+
+.patient-card {
+    background: var(--white);
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    text-align: center;
+    position: sticky;
+    top: 20px;
+}
+
+.avatar { font-size: 70px; color: #bdc3c7; margin-bottom: 15px; }
+.patient-card h2 { margin: 10px 0 5px; font-size: 1.5rem; }
+.status-badge { 
+    background: #e8f5e9; color: var(--success-green); 
+    padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;
+}
+
+.info-list { text-align: right; margin-top: 30px; }
+.info-item { margin-bottom: 20px; }
+.info-item label { display: block; font-size: 0.85rem; color: var(--gray-text); margin-bottom: 5px; }
+.info-item span { font-weight: 600; font-size: 1rem; color: var(--dark-navy); }
+
+.sidebar-footer { margin-top: 30px; border-top: 1px solid #eee; padding-top: 15px; font-size: 0.8rem; color: #95a5a6; }
+
+
+.main-content {
+    flex: 2.5;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.content-header { margin-bottom: 30px; }
+.header-title h3 { margin: 0; font-size: 1.6rem; color: var(--primary-blue); }
+.header-title p { margin: 5px 0 0; color: var(--gray-text); }
+
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 10px; font-weight: 600; }
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fcfcfc;
+    resize: vertical;
+    min-height: 100px;
+    box-sizing: border-box;
+}
+textarea:focus { outline: none; border-color: var(--primary-blue); background: #fff; }
+.diagnosis-area { border-right: 5px solid var(--primary-blue); height: 150px; }
+
+.btn-save {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+.btn-save:hover { background: #0056b3; transform: translateY(-2px); }
+
+
+.section-divider {
+    text-align: center;
+    margin: 50px 0 30px;
+    border-bottom: 1px solid #eee;
+    line-height: 0.1em;
+}
+.section-divider span { background: #fff; padding: 0 20px; color: #bdc3c7; font-weight: bold; font-size: 0.9rem; }
+
+.timeline-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+.timeline-date {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 12px;
+    min-width: 65px;
+    height: fit-content;
+    text-align: center;
+    border: 1px solid #eee;
+}
+.timeline-date .day { display: block; font-size: 1.4rem; font-weight: bold; color: var(--primary-blue); }
+.timeline-date .month { font-size: 0.85rem; color: var(--gray-text); }
+
+.timeline-content { flex: 1; border-right: 2px solid #f0f2f5; padding-right: 15px; }
+.record-block { margin-bottom: 12px; }
+.record-block strong { font-size: 0.85rem; color: var(--gray-text); display: block; margin-bottom: 4px; }
+.record-block p { margin: 0; line-height: 1.5; }
+.diag-block { background: #f0f7ff; padding: 12px; border-radius: 10px; }
+
+.empty-state { text-align: center; padding: 50px; color: #bdc3c7; }
+
+@media (max-width: 992px) {
+    .dashboard-container { flex-direction: column; }
+    .sidebar-info { max-width: 100%; }
+}

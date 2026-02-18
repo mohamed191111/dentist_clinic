@@ -83,14 +83,13 @@ WSGI_APPLICATION = 'project.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
-     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'dentist',
-        'USER':'postgres',
-        'PASSWORD':'admin',
-        'HOST':'localhost',
-        'PORT':'5432',
-
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'dentist_clinc',
+        'USER': 'root',                
+        'PASSWORD': '1234',            
+        'HOST': 'localhost',
+        'PORT': '3306',               
     }
 }
 

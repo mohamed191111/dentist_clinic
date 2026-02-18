@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السجل الطبي | {{ patient.first_name }} {{ patient.last_name }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/medical_record.css' %}?v=1.1">
+</head>
+<body>
+
+<div class="dashboard-container">
+    
+    <aside class="sidebar-info">
+        {% if user.is_staff %}
+        <div style="padding: 15px;">
+            <a href="{% url 'dashbord' %}" style="text-decoration: none; color: #34495e; font-weight: bold; font-size: 1.4rem;">
+                <i class="fas fa-arrow-right"></i> العودة للوحة التحكم
+            </a>
+        </div>
+        {% else %}
+        <div style="padding: 15px;">
+            <a href="{% url 'home' %}" style="text-decoration: none; color: #34495e; font-weight: bold; font-size: 0.9rem;">
+                <i class="fas fa-home"></i> العودة للرئيسية
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="patient-card">
+            <div class="avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h2>{{ patient.first_name }} {{ patient.last_name }}</h2>
+            <span class="status-badge">مريض مسجل</span>
+            
+            <div class="info-list">
+                <div class="info-item">
+                    <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                    <span>{{ patient.phone_number }}</span>
+                </div>
+                <div class="info-item">
+                    <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <span>{{ patient.email }}</span>
+                </div>
+                <div class="info-item">
+                    <label><i class="fas fa-id-card"></i> معرف المريض (ID)</label>
+                    <span>#{{ patient.id }}</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p></p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% if user.is_staff %}
+        <header class="content-header">
+            <div class="header-title">
+                <h3><i class="fas fa-file-signature"></i> توثيق الجلسة الحالية</h3>
+                <p>قم بتسجيل ملاحظاتك الطبية وتشخيص الحالة اليوم</p>
+            </div>
+        </header>
+
+        <section class="form-section">
+            <form method="POST" action="{% url 'medical_record' patient.id %}">
+                {% csrf_token %}
+                
+                <div class="input-group">
+                    <label><i class="fas fa-history"></i> التاريخ الطبي / ملاحظات الحالة (History):</label>
+                    <textarea name="history" required placeholder="مثال: المريض يعاني من حساسية تجاه البنسلين..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-stethoscope"></i> التشخيص والإجراء المتخذ (Diagnosis):</label>
+                    <textarea name="diagnosis" class="diagnosis-area" required placeholder="مثال: تم عمل حشو عصب للضرس العلوي الأيمن..."></textarea>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-check-circle"></i> حفظ الجلسة في السجل
+                    </button>
+                </div>
+            </form>
+        </section>
+        {% else %}
+        <header class="content-header">
+            <div class="header-title">
+                <h3><i class="fas fa-notes-medical"></i> سجلك الطبي الخاص</h3>
+                <p>أهلاً بك يا {{ patient.first_name }}. يمكنك هنا مراجعة كافة زياراتك وتشخيصات الطبيب.</p>
+            </div>
+        </header>
+        {% endif %}
+
+        <div class="section-divider">
+            <span>سجل الزيارات السابقة</span>
+        </div>
+
+        <section class="past-records-timeline">
+            {% for record in patient.medical_records.all|dictsortreversed:"created_at" %}
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <span class="day">{{ record.created_at|date:"d" }}</span>
+                    <span class="month">{{ record.created_at|date:"M" }}</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="record-block">
+                        <strong>التاريخ الطبي:</strong>
+                        <p>{{ record.history }}</p>
+                    </div>
+                    <div class="record-block diag-block">
+                        <strong>التشخيص والعلاج:</strong>
+                        <p>{{ record.diagnosis }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-folder-open"></i>
+                <p>لا توجد سجلات طبية مسجلة حتى الآن.</p>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+</div>
+</body>
+</html>

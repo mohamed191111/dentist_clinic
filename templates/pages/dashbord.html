@@ -72,22 +72,20 @@
                         <td>{{ app.age }} سنة</td>
                         <td>{{ app.gender }}</td>
                         <td class="no-print">
-                           <form action="{% url 'delete_appointment' app.pk %}" method="POST" style="display:inline;">
-                              {% csrf_token %}
+                            <a href="{% url 'medical_record' app.patient.id %}" class="btn-delete" title="السجل الطبي" style="background-color: #3498db; margin-left: 5px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+                                <i class="fas fa-file-medical"></i>
+                            </a>
+
+                            <form action="{% url 'delete_appointment' app.pk %}" method="POST" style="display:inline;">
+                                {% csrf_token %}
                                 <button type="submit" class="btn-delete" title="حذف" onclick="return confirm('هل أنت متأكد من حذف هذا الموعد؟')">
-                                     <i class="fas fa-trash-alt"></i>
+                                    <i class="fas fa-trash-alt"></i>
                                 </button>
                             </form>
                         </td>
                     </tr>
                     {% empty %}
-                    <tr>
-                        <td colspan="7">
-                            <div class="empty-state">
-                                <p>لا توجد مواعيد محجوزة اليوم.</p>
-                            </div>
-                        </td>
-                    </tr>
+                    <tr><td colspan="7"><div class="empty-state"><p>لا توجد مواعيد محجوزة اليوم.</p></div></td></tr>
                     {% endfor %}
                 </tbody>
             </table>
@@ -129,28 +127,26 @@
                         <td>{{ app.age }} سنة</td>
                         <td>{{ app.gender }}</td>
                         <td class="no-print">
-                           <form action="{% url 'delete_appointment' app.pk %}" method="POST" style="display:inline;">
-                              {% csrf_token %}
+                            <a href="{% url 'medical_record' app.patient.id %}" class="btn-delete" title="السجل الطبي" style="background-color: #3498db; margin-left: 5px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+                                <i class="fas fa-file-medical"></i>
+                            </a>
+
+                            <form action="{% url 'delete_appointment' app.pk %}" method="POST" style="display:inline;">
+                                {% csrf_token %}
                                 <button type="submit" class="btn-delete" title="حذف" onclick="return confirm('هل أنت متأكد من حذف هذا الموعد؟')">
-                                     <i class="fas fa-trash-alt"></i>
+                                    <i class="fas fa-trash-alt"></i>
                                 </button>
                             </form>
                         </td>
                     </tr>
                     {% empty %}
-                    <tr>
-                        <td colspan="7">
-                            <div class="empty-state">
-                                <p>لا توجد مواعيد مسجلة في أيام أخرى.</p>
-                            </div>
-                        </td>
-                    </tr>
+                    <tr><td colspan="7"><div class="empty-state"><p>لا توجد مواعيد مسجلة في أيام أخرى.</p></div></td></tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
     </div>
 </div>
-{% endblock %}
 </body>
 </html>
+{% endblock %}
